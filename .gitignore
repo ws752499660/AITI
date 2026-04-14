@@ -30,6 +30,7 @@ node_modules/
 *.njsproj
 *.sln
 *.sw?
+.playwright-mcp/
 
 # AI Tools and Copilots
 .gemini/
