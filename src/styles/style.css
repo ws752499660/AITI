@@ -114,11 +114,13 @@ h1, h2, h3, h4, h5, h6 {
 .container {
   max-width: 800px;
   margin: 0 auto;
-  padding: 0 var(--space-4);
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
 }
 
 .section {
-  padding: var(--space-8) 0;
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
 }
 
 /* Components */
@@ -301,8 +303,14 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 2.5rem;
   }
   
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
   .section {
-    padding: var(--space-6) 0;
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
   }
 }
 
@@ -315,6 +323,11 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 2rem;
   }
   
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
   .card {
     padding: var(--space-4);
   }

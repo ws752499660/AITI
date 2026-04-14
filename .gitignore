@@ -36,6 +36,8 @@ node_modules/
 .cursor/
 .copilot/
 .agent/
+.claude/
+.codex/
 
 # Mac
 .DS_Store
