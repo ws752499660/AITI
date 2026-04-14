@@ -1,3 +1,5 @@
+import QRCode from 'qrcode';
+
 export const generateShareCard = async (resultData) => {
   return new Promise(async (resolve, reject) => {
     try {
@@ -75,7 +77,7 @@ export const generateShareCard = async (resultData) => {
       
       // 4. Main Result Card
       const cardY = 320;
-      const cardHeight = 440;
+      const cardHeight = 520; // Increased to accommodate tagline without overlap
       ctx.fillStyle = colors.ivory;
       ctx.shadowColor = 'rgba(0,0,0,0.05)';
       ctx.shadowBlur = 40;
@@ -132,7 +134,7 @@ export const generateShareCard = async (resultData) => {
       
       ctx.fillStyle = colors.terracotta;
       ctx.font = `500 36px ${sansFont}`;
-      ctx.fillText(`"${model.tagline}"`, width/2, cardY + 390);
+      ctx.fillText(`"${model.tagline}"`, width/2, cardY + 460); // Moved down to avoid overlap
       
       // 5. Dimension Bars Chart
       const chartStartY = 880;
@@ -179,10 +181,32 @@ export const generateShareCard = async (resultData) => {
       ctx.font = `italic 32px ${serifFont}`;
       ctx.fillText(`+ 隐藏核心: ${subMatch.model.name} (${subMatch.similarity}% 相似)`, width/2, 1600);
       
-      // 7. Footer text
+      // 7. Footer text & QR Code
+      const domain = 'https://aiti.quan9biz.dpdns.org/';
+      
+      // QR Code generation
+      try {
+        const qrSize = 180;
+        const qrDataUrl = await QRCode.toDataURL(domain, {
+          margin: 1,
+          color: {
+            dark: colors.nearBlack,
+            light: colors.ivory
+          }
+        });
+        
+        const qrImg = new Image();
+        qrImg.src = qrDataUrl;
+        await new Promise(res => qrImg.onload = res);
+        
+        ctx.drawImage(qrImg, width/2 - qrSize/2, height - 380, qrSize, qrSize);
+      } catch (err) {
+        console.error('QR generation failed', err);
+      }
+
       ctx.fillStyle = colors.oliveGray;
       ctx.font = `28px ${sansFont}`;
-      ctx.fillText('扫码或访问 aiti.pages.dev 获取你的 AI 匹配', width/2, height - 120);
+      ctx.fillText(`扫码或访问 aiti.quan9biz.dpdns.org 获取你的 AI 匹配`, width/2, height - 120);
       
       // Download process
       const imageUrl = canvas.toDataURL('image/png', 1.0);
